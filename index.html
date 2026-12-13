@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homemade Christmas Cookies</title>
+<meta name="description" content="This year's homemade Christmas cookie box: see what's inside, vote for your favorites and send the bakers a thank-you note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe9df,#1d2a22);--card:light-dark(#fbf8f1,#26362c);--ink:light-dark(#3a4a3e,#eef0e6);
+--green:light-dark(#3f7a4a,#8cc79a);--red:light-dark(#c4262e,#ff7b74);--gold:light-dark(#c99a3c,#e8c070);
+--line:light-dark(#ddd3c2,#3b4e41);--soft:light-dark(#6d7a6f,#b5c0b4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Serif",Georgia,serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:0 16px 140px}
+header{text-align:center;padding:42px 16px 8px;background:
+ radial-gradient(circle at 8% 20%,var(--red) 0 6px,transparent 7px),
+ radial-gradient(circle at 92% 30%,var(--red) 0 5px,transparent 6px),
+ radial-gradient(circle at 15% 70%,var(--green) 0 4px,transparent 5px),
+ radial-gradient(circle at 85% 75%,var(--green) 0 6px,transparent 7px)}
+.home{font:44px/1 Allura,cursive;color:var(--gold);margin:0}
+h1{margin:0;font-weight:400;line-height:1}
+h1 .xmas{display:block;font:clamp(72px,16vw,128px)/.9 Allura,cursive;color:var(--red)}
+h1 .ck{display:block;font-size:clamp(40px,9vw,72px);letter-spacing:.04em;color:var(--green)}
+.lede{max-width:34em;margin:14px auto 0;color:var(--soft)}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.steps a{display:inline-block;padding:8px 16px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--card)}
+h2{font-size:28px;color:var(--red);margin:44px 0 4px;text-align:center}
+.sub{text-align:center;color:var(--soft);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:start;transition:box-shadow .2s,border-color .2s}
+.c img{width:92px;height:92px;border-radius:50%;object-fit:cover;grid-row:span 2;background:#f7f3ea}
+.c h3{margin:2px 0 0;font-size:17px;color:var(--red);line-height:1.25}
+.c p{margin:2px 0 0;font-size:14.5px;line-height:1.45}
+.picks{grid-column:1/-1;display:flex;gap:6px;margin-top:10px}
+.picks button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px "Noto Serif",serif;cursor:pointer}
+.picks button:hover{border-color:var(--green)}
+.picks button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.c.r1{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.c.r2,.c.r3{border-color:var(--green)}
+.badge{display:inline-block;font:600 12px "Noto Serif",serif;padding:1px 8px;border-radius:99px;background:var(--gold);color:#3a2a00;margin-inline-start:6px;vertical-align:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#2f5f39;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -4px 20px #0003}
+.bar>div{max-width:980px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar ol{list-style:none;margin:0;padding:0;display:flex;gap:6px 14px;flex-wrap:wrap;flex:1;font-size:14px}
+.bar ol b{color:#ffe3a3}
+.btn{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 16px "Noto Serif",serif;cursor:pointer}
+.bar .btn{background:#fff;color:#2f5f39}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:640px;margin:0 auto}
+label{display:block;font-weight:600;margin:0 0 6px}
+textarea,input[type=text]{width:100%;font:16px "Noto Serif",serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.row{margin-bottom:14px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--green)}
+.msg{margin:12px 0 0;min-height:1.5em;font-weight:600}
+.ok{color:var(--green)}.err{color:var(--red)}
+.standings{list-style:none;padding:0;margin:16px 0 0}
+.standings li{display:grid;grid-template-columns:minmax(0,9em) 1fr 3em;gap:10px;align-items:center;padding:5px 0;font-size:14.5px}
+.standings .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.standings .t i{display:block;height:100%;background:var(--red)}
+.standings span:last-child{text-align:end;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+.demo{background:var(--gold);color:#3a2a00;text-align:center;font-size:14px;padding:6px 12px}
+footer{text-align:center;color:var(--soft);margin:40px 0 0;font:34px Allura,cursive}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Preview mode: votes and notes are only saved in this browser until the Google Sheet is connected.</div>
+<header>
+  <p class="home">Homemade</p>
+  <h1><span class="xmas">Christmas</span><span class="ck">COOKIES</span></h1>
+  <p class="lede">Merry Christmas! Here's everything baked into your box this year. Tell us your three favorites, and leave the bakers a note if you'd like.</p>
+  <ul class="steps"><li><a href="#menu">Menu &amp; vote</a></li><li><a href="#thanks">Send a thank-you</a></li></ul>
+</header>
+
+<main>
+  <section id="menu">
+    <h2>What's in the box</h2>
+    <p class="sub">Tap <b>1st</b>, <b>2nd</b> and <b>3rd</b> on your three favorites, then send your votes below.</p>
+    <div class="grid" id="grid"></div>
+    <div id="voted" class="panel" style="margin-top:24px" hidden>
+      <p class="msg ok" id="voteMsg" style="margin:0"></p>
+      <div id="standWrap" hidden>
+        <p style="margin:14px 0 0;font-weight:600">The leaderboard so far</p>
+        <ol class="standings" id="standings"></ol>
+        <p class="note">3 points for a 1st-place vote, 2 for 2nd, 1 for 3rd.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="thanks">
+    <h2>Thank the bakers</h2>
+    <p class="sub">They'll read every one.</p>
+    <form class="panel" id="noteForm" novalidate>
+      <div class="row">
+        <label for="noteText">Your note</label>
+        <textarea id="noteText" maxlength="1000" required placeholder="The turtles were incredible…"></textarea>
+      </div>
+      <div class="row" id="nameRow">
+        <label for="noteName">Your name</label>
+        <input type="text" id="noteName" maxlength="80" autocomplete="name" placeholder="So they know who to thank back">
+      </div>
+      <label class="chk"><input type="checkbox" id="anon"> Send anonymously</label>
+      <button class="btn" type="submit" id="noteBtn" style="margin-top:8px">Send thank-you note</button>
+      <p class="msg" id="noteMsg" role="status"></p>
+    </form>
+  </section>
+
+  <footer>Merry Christmas &amp; happy baking</footer>
+</main>
+
+<div class="bar" id="bar">
+  <div>
+    <ol id="barPicks" aria-live="polite"></ol>
+    <button class="btn" id="voteBtn" disabled>Send my votes</button>
+  </div>
+</div>
+
+<script>
+{
+// Paste the Google Apps Script "Web app" URL here after deploying it (see SETUP.md).
+const API_URL = '';
+const SHOW_LEADERBOARD = true;
+
+const COOKIES = [
+  ['chocchip','Chocolate Chip','Classic cookie with semi-sweet chocolate chips'],
+  ['oatmeal','Oatmeal Raisin','Classic chewy oatmeal cookie with plump raisins'],
+  ['teacake','Russian Teacake','Shortbread cookie filled with walnuts'],
+  ['sugar','Sugar Cookie','Frosted and decorated sugar cookie'],
+  ['macaroon','Coconut Macaroon','Coconut-flake macaroon'],
+  ['ginger','Gingerbread Man','Classic gingerbread cookie'],
+  ['pistachio','Pistachio Thumbprint','Pistachio shortbread cookie filled with homemade strawberry jam, sprinkled with powdered sugar'],
+  ['turtle','Turtle','Chocolate cookie rolled in pecans with homemade caramel filling, drizzled with dark chocolate'],
+  ['nichols','Grandma Nichols Cookie','Peanuts, marshmallows, Cap’n Crunch, Rice Krispies and white chocolate'],
+  ['cheesecake','Strawberry Cheesecake Cookie','Soft cookie with white chocolate, cream cheese, strawberries and lemon'],
+  ['polvoron','Polvorón de Naranja','Traditional Mexican sugar cookies infused with fresh orange zest'],
+  ['pretzel','Chocolate Pretzel','Pretzel rod dipped in homemade caramel and milk chocolate'],
+  ['snicker','Snickerdoodle','Soft, chewy cookie rolled in cinnamon sugar'],
+].map(([id,name,desc])=>({id,name,desc}));
+const byId = Object.fromEntries(COOKIES.map(c=>[c.id,c]));
+const PLACES = ['1st','2nd','3rd'];
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id=>document.getElementById(id);
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem('cookies26.'+k);return v==null?d:JSON.parse(v)}catch{return d}},
+  set(k,v){try{localStorage.setItem('cookies26.'+k,JSON.stringify(v))}catch{}}
+};
+let voterId = store.get('voterId',null);
+if(!voterId){voterId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));store.set('voterId',voterId)}
+let picks = store.get('picks',[null,null,null]);
+if(!Array.isArray(picks)||picks.length!==3||picks.some(p=>p&&!byId[p])) picks=[null,null,null];
+let submitted = store.get('submitted',null);
+if(!API_URL) $('demo').hidden=false;
+
+$('grid').innerHTML = COOKIES.map(c=>`
+  <article class="c" id="c-${c.id}">
+    <img src="img/${c.id}.jpg" alt="${esc(c.name)}" width="92" height="92" loading="lazy">
+    <h3>${esc(c.name)}<span class="badge" hidden></span></h3>
+    <p>${esc(c.desc)}</p>
+    <div class="picks" role="group" aria-label="Rank ${esc(c.name)}">
+      ${PLACES.map((p,i)=>`<button type="button" data-id="${c.id}" data-r="${i}" aria-pressed="false">${p}</button>`).join('')}
+    </div>
+  </article>`).join('');
+
+function render(){
+  for(const c of COOKIES){
+    const r = picks.indexOf(c.id), el = $('c-'+c.id);
+    el.className = 'c' + (r>=0 ? ' r'+(r+1) : '');
+    const b = el.querySelector('.badge'); b.hidden = r<0; b.textContent = r>=0 ? PLACES[r]+' place' : '';
+    el.querySelectorAll('.picks button').forEach(btn=>btn.setAttribute('aria-pressed', String(+btn.dataset.r===r)));
+  }
+  $('barPicks').innerHTML = picks.map((p,i)=>`<li><b>${PLACES[i]}:</b> ${p?esc(byId[p].name):'—'}</li>`).join('');
+  const full = picks.every(Boolean);
+  const same = submitted && submitted.every((p,i)=>p===picks[i]);
+  $('voteBtn').disabled = !full || same;
+  $('voteBtn').textContent = same ? 'Votes sent ✓' : submitted ? 'Update my votes' : 'Send my votes';
+}
+
+$('grid').addEventListener('click',e=>{
+  const btn = e.target.closest('button[data-r]'); if(!btn) return;
+  const id = btn.dataset.id, r = +btn.dataset.r;
+  if(picks[r]===id){ picks[r]=null; }
+  else { picks = picks.map(p=>p===id?null:p); picks[r]=id; }
+  store.set('picks',picks); render();
+});
+
+async function api(payload){
+  if(!API_URL){
+    await new Promise(r=>setTimeout(r,400));
+    if(payload.type==='vote'){const v=store.get('demoVotes',{});v[payload.voterId]=[payload.first,payload.second,payload.third];store.set('demoVotes',v)}
+    return {ok:true};
+  }
+  const res = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  const j = await res.json();
+  if(!j.ok) throw new Error(j.error||'Something went wrong');
+  return j;
+}
+async function results(){
+  if(!API_URL){
+    const t={}; for(const v of Object.values(store.get('demoVotes',{}))) v.forEach((id,i)=>t[id]=(t[id]||0)+3-i);
+    return {ok:true,points:t};
+  }
+  const res = await fetch(API_URL+'?action=results'); return res.json();
+}
+async function showStandings(){
+  if(!SHOW_LEADERBOARD) return;
+  try{
+    const j = await results(); if(!j.ok) return;
+    const rows = Object.entries(j.points||{}).filter(([id])=>byId[id]).sort((a,b)=>b[1]-a[1]);
+    if(!rows.length) return;
+    const max = rows[0][1];
+    $('standings').innerHTML = rows.map(([id,pts])=>`<li><span>${esc(byId[id].name)}</span><span class="t"><i style="width:${(pts/max*100).toFixed(1)}%"></i></span><span>${+pts} pt${pts==1?'':'s'}</span></li>`).join('');
+    $('standWrap').hidden = false;
+  }catch{}
+}
+
+$('voteBtn').addEventListener('click',async()=>{
+  const btn=$('voteBtn'); btn.disabled=true; btn.textContent='Sending…';
+  try{
+    await api({type:'vote',voterId,first:picks[0],second:picks[1],third:picks[2]});
+    const was = submitted; submitted=[...picks]; store.set('submitted',submitted);
+    $('voted').hidden=false;
+    $('voteMsg').textContent = (was?'Votes updated! ':'Thanks for voting! ') + 'You can change your picks any time and send again.';
+    $('voteMsg').className='msg ok';
+    render(); showStandings();
+    $('voted').scrollIntoView({block:'center'});
+  }catch(err){
+    $('voted').hidden=false; $('voteMsg').className='msg err';
+    $('voteMsg').textContent='Sorry, your votes didn’t go through. Please try again.';
+    render();
+  }
+});
+
+$('anon').addEventListener('change',e=>{ $('nameRow').hidden = e.target.checked; });
+
+$('noteForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('noteText').value.trim(), anon=$('anon').checked, name=$('noteName').value.trim();
+  const m=$('noteMsg');
+  if(!text){ m.className='msg err'; m.textContent='Please write a note first.'; $('noteText').focus(); return; }
+  if(!anon && !name){ m.className='msg err'; m.textContent='Please add your name, or tick “Send anonymously.”'; $('noteName').focus(); return; }
+  const btn=$('noteBtn'); btn.disabled=true; btn.textContent='Sending…';
+  try{
+    await api({type:'note',anonymous:anon,name:anon?'':name,message:text});
+    m.className='msg ok'; m.textContent='Your note is on its way to the bakers. Thank you!';
+    $('noteText').value='';
+  }catch{
+    m.className='msg err'; m.textContent='Sorry, that didn’t send. Please try again.';
+  }
+  btn.disabled=false; btn.textContent='Send thank-you note';
+});
+
+render();
+if(submitted){ $('voted').hidden=false; $('voteMsg').className='msg ok'; $('voteMsg').textContent='You’ve already voted. Change your picks and send again any time.'; showStandings(); }
+}
+</script>
+</body>
+</html>
