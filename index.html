@@ -50,6 +50,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .btn{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 16px "Noto Serif",serif;cursor:pointer}
 .bar .btn{background:#fff;color:#2f5f39}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.crew{max-width:640px;margin:0 auto 18px}
+.crew img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.crew figcaption{text-align:center;font:34px/1.2 Allura,cursive;color:var(--green);margin-top:6px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:640px;margin:0 auto}
 label{display:block;font-weight:600;margin:0 0 6px}
 textarea,input[type=text]{width:100%;font:16px "Noto Serif",serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -99,6 +102,10 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   <section id="thanks">
     <h2>Thank the bakers</h2>
     <p class="sub">They'll read every one.</p>
+    <figure class="crew">
+      <img src="img/crew-2026.jpg" alt="The six bakers standing behind a long table covered in trays of Christmas cookies" width="1400" height="1050" loading="lazy">
+      <figcaption>The 2026 cookie day crew</figcaption>
+    </figure>
     <form class="panel" id="noteForm" novalidate>
       <div class="row">
         <label for="noteText">Your note</label>
